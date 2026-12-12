@@ -238,7 +238,7 @@ Then open `http://localhost:3000` on the PC, or `http://<pc-ip>:3000` from a pho
 **Goal:** The app runs in Docker and both of us can add recipes from a phone.
 
 - [x] Scaffold Next.js + TypeScript + Tailwind + shadcn/ui
-- [ ] Drizzle + SQLite, full schema from §5, first migration
+- [x] Drizzle + SQLite, full schema from §5, first migration
 - [ ] Multi-stage `Dockerfile` + `docker-compose.yml` with the `/data` volume; migrations run on startup
 - [ ] Recipes: create / edit / delete (title, description, instructions as markdown, video URL, source URL, servings)
 - [ ] Recipe list page with search by title

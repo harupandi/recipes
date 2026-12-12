@@ -17,6 +17,7 @@
 - 2026-12-12: FK rules: deleting a recipe cascades to its recipe_ingredients and week_plan_recipes (grocery_items keep their copied names, D5); deleting an ingredient that is in use is blocked (merge instead); grocery_items.ingredient_id is set to null if its ingredient is deleted.
 - 2026-12-12: Ingredient names are unique case-insensitively via a unique index on lower(name). Dates (week_start, last_made_at) are text "YYYY-MM-DD"; timestamps are integer seconds (Drizzle mode timestamp).
 - 2026-12-12: Migration runner is scripts/migrate.mjs (plain JS, runs with bare node in Docker). Generate with npm run db:generate, apply with npm run db:migrate. Migrations in ./drizzle are committed.
+- 2026-12-12: CI secret scanning uses gitleaks/gitleaks-action (free for personal accounts, which harupandi is; an organization would need a GITLEAKS_LICENSE secret). Actions pinned by SHA per the CLAUDE.md guardrail; when bumping, look up the new SHA with git ls-remote.
 - 2026-12-12: Tooling gotcha: run WSL commands from PowerShell (wsl.exe -d Ubuntu -- ...) or avoid Unix paths as arguments in Git Bash, which rewrites them to C:/Program Files/Git/...; nested quotes and backticks break inline scripts, so write files with the file tools.
 
 ## Sessions
@@ -26,5 +27,7 @@
 - Scaffolded Next.js + Tailwind + shadcn/ui; build and lint pass; home page shows a shadcn Button.
 - Committed the scaffold (c255eaf) after setting the repo-local git author.
 - Added Drizzle + better-sqlite3: src/db/schema.ts (6 tables), src/db/index.ts (connection), drizzle.config.ts, scripts/migrate.mjs, migration drizzle/0000_normal_ultimo.sql. Verified on a throwaway DB: case-insensitive unique ingredient, FK blocks, cascade delete. Typecheck, lint, build pass.
-- Not committed yet.
+- Committed as 40cc9c0 (not pushed; origin is git@github.com:harupandi/recipes.git).
+- Added CI workflow .github/workflows/ci.yml: gitleaks secret scan (full history) plus lint, typecheck, migration drift check, migration apply on a fresh DB, and build. All actions pinned to full commit SHAs (checkout v7.0.1, setup-node v7.2.0, gitleaks-action v3.0.0), each SHA verified against the GitHub API. Local checks: YAML parses, drift check says no schema changes. The workflow itself has not run on GitHub yet (nothing pushed).
+- Added guardrails to CLAUDE.md: SHA pinning, CI, WSL/file-editing rules, git commit/push policy.
 - Next: Dockerfile + docker-compose.yml with the /data volume, migrations on startup.

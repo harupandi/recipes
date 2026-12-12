@@ -31,4 +31,7 @@ After each piece of work, give the user:
 
 When the user says "Update CLAUDE.md with this" (or similar wording), add the guardrail or agreement to this section, in one concise line each.
 
-- (none yet)
+- **GitHub Actions supply chain:** in any workflow, pin every `uses:` to the full 40-character commit SHA, never a tag or branch like `v4` or `v6`. Add the human-readable version as a trailing comment (`# v7.0.1`). Look the SHA up with `git ls-remote --tags https://github.com/<owner>/<repo>.git` (for annotated tags use the `^{}` line); never write one from memory. Keep `permissions:` at the minimum each job needs.
+- **CI:** `.github/workflows/ci.yml` runs secret scan (gitleaks), lint, typecheck, migration drift check, migration apply and build. When adding a new check (tests, etc.), add it there.
+- **Shell and files (WSL):** run commands in WSL via PowerShell (`wsl.exe -d Ubuntu -- bash -lc "..."`). Don't pass Unix paths from Git Bash (it rewrites them), don't build files with nested quotes or heredocs in one-liners, and don't rewrite files with PowerShell `Get-Content`/`Set-Content` (it corrupts UTF-8 like `§`). Create and edit files with the file tools.
+- **Git:** commit only when asked; never push unless explicitly asked. Author is set locally for this repo.
